@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatPip AI</title>
+<style>
+:root{--purple:#6829df;--purple2:#8b5cf6;--ink:#211936;--muted:#81778f;--bg:#f8f6fc;--line:#e9e2f3}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);height:100vh}
+.app{display:flex;height:100vh;max-width:1440px;margin:auto;background:white;overflow:hidden}
+.sidebar{width:245px;background:#f1edfa;padding:22px 15px;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 7px 24px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#6925e5,#b24df4);display:grid;place-items:center;color:white;font-size:24px;box-shadow:0 6px 18px #7c3aed44}.brand strong{font-size:19px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.nav{border:0;background:transparent;text-align:left;padding:12px;border-radius:12px;color:#55486c;font-size:14px;cursor:pointer}.nav.active,.nav:hover{background:white;color:var(--purple);box-shadow:0 3px 12px #38205b0b}
+.pro{margin-top:auto;background:white;border-radius:15px;padding:13px;font-size:13px}.pro b{display:block;margin:7px 0}.pro small{color:var(--muted)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#fff,#fbfaff)}
+.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#fff}
+.top h1{font-size:20px;margin:0}.status{font-size:12px;color:#16864b;background:#e8f8ef;padding:7px 11px;border-radius:30px}
+.content{width:min(850px,100%);margin:0 auto;padding:26px 24px 12px;flex:1;display:flex;flex-direction:column;min-height:0}
+.welcome{text-align:center;margin:auto 0 24px}.bot{width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,#6829df,#b56aff);color:white;display:grid;place-items:center;font-size:35px;margin:0 auto 17px;box-shadow:0 10px 26px #6829df30}
+.welcome h2{font-size:29px;margin:0 0 8px}.welcome h2 span{color:var(--purple)}.welcome p{color:var(--muted);margin:0 0 23px}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:600px;margin:auto}.suggestion{background:white;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:left;color:#4b405d;cursor:pointer}.suggestion:hover{border-color:#b99af4;background:#fcfaff}
+.messages{overflow:auto;display:flex;flex-direction:column;gap:17px;padding:4px 0 20px;flex:1}.message{display:flex;gap:10px;align-items:flex-start;max-width:88%}.message.user{align-self:flex-end;flex-direction:row-reverse}.avatar{width:31px;height:31px;flex:0 0 31px;border-radius:10px;background:#eee5ff;color:var(--purple);display:grid;place-items:center}.bubble{padding:13px 15px;border-radius:17px;background:#f1edfa;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:var(--purple);color:white;border-bottom-right-radius:5px}.assistant .bubble{background:white;border:1px solid var(--line);border-bottom-left-radius:5px}
+.composer{background:white;border:1px solid #e4d9f3;border-radius:18px;padding:10px;box-shadow:0 7px 24px #38205b08}.composer textarea{width:100%;resize:none;border:0;outline:0;min-height:52px;max-height:150px;font:inherit;font-size:15px;color:var(--ink);padding:8px}.composer-bottom{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 0}.composer-bottom small{color:var(--muted);font-size:11px}.send{border:0;background:var(--purple);color:white;border-radius:12px;padding:10px 17px;font-weight:600;cursor:pointer}.send:disabled{opacity:.4;cursor:not-allowed}
+.footer-note{text-align:center;color:#a097aa;font-size:11px;padding:10px 0 0}.mobile-menu{display:none}
+@media(max-width:700px){.sidebar{width:66px;padding:14px 8px}.brand{justify-content:center;padding:3px 0 18px}.brand div:last-child,.nav span,.pro{display:none}.logo{width:42px;height:42px}.nav{text-align:center;padding:12px 5px;font-size:18px}.top{padding:0 16px}.content{padding:18px 13px}.welcome h2{font-size:24px}.suggestions{grid-template-columns:1fr}.message{max-width:96%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">✦</div><div><strong>ChatPip AI</strong><small>Your Smart AI Assistant</small></div></div>
+    <button class="nav active" data-page="Chat">◉ <span>Chat</span></button>
+    <button class="nav" data-page="Explore">◎ <span>Explore</span></button>
+    <button class="nav" data-page="History">◷ <span>History</span></button>
+    <button class="nav" data-page="Settings">⚙ <span>Settings</span></button>
+    <div class="pro">✧<b>ChatPip Pro</b><small>More possibilities with AI.</small></div>
+  </aside>
+  <main class="main">
+    <header class="top"><h1 id="pageTitle">Chat</h1><span class="status">● Demo engine active</span></header>
+    <section class="content">
+      <div class="welcome" id="welcome">
+        <div class="bot">🤖</div><h2>Hello! <span>How can I help?</span></h2>
+        <p>Ask anything. Let's make something amazing together.</p>
+        <div class="suggestions">
+          <button class="suggestion">✦ Explain artificial intelligence</button>
+          <button class="suggestion">✎ Write a professional email</button>
+          <button class="suggestion">▦ Give me business ideas</button>
+          <button class="suggestion">⌘ Teach me Excel formulas</button>
+        </div>
+      </div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="composer">
+        <textarea id="prompt" placeholder="Message ChatPip AI..." rows="2"></textarea>
+        <div class="composer-bottom"><small>Powered by ChatPip AI · Local demo</small><button class="send" id="send" disabled>➤ Send</button></div>
+      </div>
+      <div class="footer-note">This downloadable prototype uses built-in demo answers. Connect an AI API for full live AI conversations.</div>
+    </section>
+  </main>
+</div>
+<script>
+const promptBox=document.getElementById('prompt'),sendBtn=document.getElementById('send'),messages=document.getElementById('messages'),welcome=document.getElementById('welcome');
+function answer(q){
+ const s=q.toLowerCase().trim();
+ const m=s.match(/(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)/);
+ if(m){const a=+m[1],b=+m[3],op=m[2];if(op==='/'&&b===0)return "You cannot divide a number by zero.";const n=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;return `The answer is ${Number(n.toFixed(10))}. 😊`;}
+ if(/\b(hi|hello|hey|salam|assalam)\b/.test(s))return "Hello! 👋 Welcome to ChatPip AI. How can I help you today?";
+ if(s.includes('your name'))return "I'm ChatPip AI, your smart virtual assistant! 💜";
+ if(s.includes('who created')||s.includes('who made'))return "I'm ChatPip AI, created as your personal AI assistant project.";
+ if(s.includes('capital of pakistan'))return "The capital of Pakistan is Islamabad. 🇵🇰";
+ if(s.includes('what is ai')||s.includes('artificial intelligence'))return "Artificial Intelligence (AI) is technology that enables computers to perform tasks that normally require human intelligence, such as understanding language, recognizing patterns and solving problems.";
+ if(s.includes('excel'))return "Excel is a spreadsheet application. Useful formulas include:\n• =SUM(A1:A10) — adds values\n• =AVERAGE(A1:A10) — calculates the average\n• =COUNT(A1:A10) — counts numeric cells\n• =IF(A1>=50,\"Pass\",\"Fail\") — checks a condition";
+ if(s.includes('email'))return "Here's a simple professional email structure:\n\nSubject: [Your subject]\n\nDear [Name],\n\nI hope you are doing well. I am writing to [state your purpose]. Please let me know if you need any further information.\n\nBest regards,\n[Your Name]";
+ if(s.includes('business idea'))return "Here are a few business ideas to explore:\n1. Online tutoring or digital skills classes\n2. Social media content services\n3. E-commerce niche store\n4. Freelance design or writing\n5. Local business website setup\n\nChoose one that matches your skills and budget.";
+ if(s.includes('thank'))return "You're very welcome! 💜 I'm happy to help.";
+ if(s.includes('2+2')||s.includes('2 + 2'))return "2 + 2 = 4 🎉";
+ return "Thanks for your message! 💜 I received: “"+q+"”\n\nThis version can answer built-in examples and simple arithmetic. To answer open-ended questions like ChatGPT, the app needs a secure connection to a real AI model/API.";
+}
+function addMessage(text,role){const row=document.createElement('div');row.className='message '+role;const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='assistant'?'🤖':'☺';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.append(avatar,bubble);messages.append(row);messages.scrollTop=messages.scrollHeight;}
+function submit(){const q=promptBox.value.trim();if(!q)return;welcome.style.display='none';addMessage(q,'user');promptBox.value='';sendBtn.disabled=true;setTimeout(()=>{addMessage(answer(q),'assistant');},180);}
+sendBtn.addEventListener('click',submit);promptBox.addEventListener('input',()=>{sendBtn.disabled=!promptBox.value.trim();});promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit();}});
+document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{promptBox.value=b.textContent.replace(/^[^A-Za-z]+/,'');sendBtn.disabled=false;submit();}));
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));b.classList.add('active');const page=b.dataset.page;document.getElementById('pageTitle').textContent=page;if(page==='Chat'){welcome.style.display=messages.children.length?'none':'block';messages.style.display='flex';}else{welcome.style.display='none';messages.style.display='flex';messages.innerHTML='';addMessage(page==='History'?'Your conversation history will appear here during this demo.':page==='Explore'?'Explore ChatPip AI: try arithmetic, greetings, Excel help, email drafting and business ideas.':'Settings: This is a local demo. A secure AI API connection can be configured when you deploy the app.','assistant');}}));
+</script>
+</body>
+</html>
